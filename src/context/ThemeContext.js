@@ -1,44 +1,49 @@
 "use client"
 
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useMemo, useState } from "react";
+import {
+  DEFAULT_THEME_MODE,
+  THEME_STORAGE_KEY,
+  normalizeThemeMode,
+} from "./theme-utils";
 
 export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  const [mode, setMode] = useState("light");
+  const [mode, setMode] = useState(DEFAULT_THEME_MODE);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const savedMode = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const normalizedMode = normalizeThemeMode(savedMode, DEFAULT_THEME_MODE);
+    setMode(normalizedMode);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const normalizedMode = normalizeThemeMode(mode, DEFAULT_THEME_MODE);
+    window.localStorage.setItem(THEME_STORAGE_KEY, normalizedMode);
+    document.documentElement.dataset.theme = normalizedMode;
+  }, [mode]);
 
   const toggle = () => {
     setMode((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  // Define theme colors based on the mode
-  const themeColors = {
-    dark: {
-      backgroundColor: "#00191c" , // Dark background color
-      textColor: "#696969",      // White text color
-      accentColor: "#082948",    // Accent color for dark theme
-    },
-    light: {
-      backgroundColor: "#fefbf6", // Light background color
-      textColor: "#333333",      // Dark text color
-      accentColor: "#007acc",    // Accent color for light theme
-    },
-  };
-
-  // Get the current theme colors based on the mode
-  const currentThemeColors = themeColors[mode];
-
-  return (
-    <ThemeContext.Provider value={{ toggle, mode }}>
-      <div
-        className="theme"
-        style={{
-          backgroundColor: currentThemeColors.backgroundColor,
-          color: currentThemeColors.textColor,
-        }}
-      >
-        {children}
-      </div>
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({
+      mode,
+      setMode,
+      toggle,
+    }),
+    [mode]
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

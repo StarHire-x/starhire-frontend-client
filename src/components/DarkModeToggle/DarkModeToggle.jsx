@@ -7,11 +7,17 @@ const DarkModeToggle = () => {
     const {toggle, mode} = useContext(ThemeContext);
 
   return (
-    <div className={styles.container} onClick={toggle}>
+    <button
+      type="button"
+      className={styles.container}
+      onClick={toggle}
+      aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+      title={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+    >
         <div className={styles.icon}>🌙</div>
         <div className={styles.icon}>🔆</div>
         <div className={styles.ball} style={mode === "dark" ? {left: "2px"}: {right: "2px"}}/>
-    </div>
+    </button>
   )
 }
 

@@ -36,9 +36,37 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: #111;
-  color: #bbb;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: 'Grantha Sangam MN', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:root,
+html[data-theme="light"] {
+  --color-bg: #fefbf6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f1e8;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-interactive: #007acc;
+  --color-interactive-hover: #0056b3;
+  --color-accent: #53c28b;
+  --color-overlay: rgba(17, 24, 39, 0.45);
+}
+
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #111827;
+  --color-surface-muted: #1f2937;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-border: #334155;
+  --color-interactive: #7dd3fc;
+  --color-interactive-hover: #38bdf8;
+  --color-accent: #53c28b;
+  --color-overlay: rgba(15, 23, 42, 0.6);
 }
 
 .title {
@@ -56,20 +84,6 @@ body {
 a {
   text-decoration: none;
   color: inherit;
-}
-
-.theme {
-  transition: 1s all ease ;
-}
-
-.light {
-  background-color: white;
-  color: #111;
-}
-
-.dark {
-  background-color: #111;
-  color: #bbb;
 }
 
 .container {

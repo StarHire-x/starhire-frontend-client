@@ -10,9 +10,7 @@ import HumanIcon from "../../../public/icon.png";
 import { UserContext } from "@/context/UserContext";
 import { getCorporateByUserID } from "@/app/api/payment/route";
 import Enums from "@/common/enums/enums";
-import { ThemeContext } from "@/context/ThemeContext";
-import { Button } from "primereact/button";
-import { useRouter } from "next/router";
+import DarkModeToggle from "@/components/DarkModeToggle/DarkModeToggle";
 
 const MENU_LIST_AUTHENTICATED_JOB_SEEKER = [
   { text: "Home", href: "/" },
@@ -63,9 +61,6 @@ const Navbar = () => {
   const [showSubMenu, setShowSubMenu] = useState(false);
   const [corporate, setCorporate] = useState(null);
   const [status, setStatus] = useState(null);
-
-  const themeContext = useContext(ThemeContext);
-  const { toggle, mode } = themeContext;
 
   if (session && session.data && session.data.user) {
     userIdRef = session.data.user.userId;
@@ -193,6 +188,9 @@ const Navbar = () => {
             ))}
           {session.status === "authenticated" && (
             <>
+              <div className={styles.themeToggleContainer}>
+                <DarkModeToggle />
+              </div>
               <div className={styles.imageContainer}>
                 {userData?.profilePictureUrl ? (
                   <Link href="/accountManagement">
@@ -219,6 +217,12 @@ const Navbar = () => {
                 <NavItem text="Logout" href={"/"} />
               </div>
             </>
+          )}
+
+          {session.status === "unauthenticated" && (
+            <div className={styles.themeToggleContainer}>
+              <DarkModeToggle />
+            </div>
           )}
         </div>
       </nav>

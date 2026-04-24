@@ -6,7 +6,7 @@
 
 .nav__link:hover{
  font-weight: bold;
- color: #53c28b;
+ color: var(--color-accent);
 }
 
 @media screen and (min-width: 768px) {
@@ -17,7 +17,7 @@
     height: 6px;
     bottom: -10px;
     left: 0;
-    background-color: white;
+    background-color: var(--color-interactive);
     transition: all 0.2s;
   }
   
