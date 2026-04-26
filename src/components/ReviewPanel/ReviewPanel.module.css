@@ -3,7 +3,7 @@
 }
 
 .dataViewContainer {
-  background-color: #fefbf6;
+  background-color: var(--color-surface);
 }
 
 .jobExperienceHeader {
@@ -17,8 +17,9 @@
 }
 
 .card {
-  border: 1px dotted #000000;
-  background-color: #fefbf6;
+  border: 1px dotted var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
 }
 
 .cardHeader {
@@ -26,7 +27,7 @@
   flex-direction: row;
   justify-content: space-between; /* This will push cardHeaderLeft and cardHeaderRight apart */
   align-items: center; /* Vertically centers the content if needed */
-  border-bottom: 2px solid #000000; /* This will add a light gray line below cardHeader */
+  border-bottom: 2px solid var(--color-border); /* This will add a light gray line below cardHeader */
 }
 
 .cardHeaderLeft {

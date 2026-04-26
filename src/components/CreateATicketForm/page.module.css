@@ -5,7 +5,9 @@
   margin: 0 auto;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   border-radius: 5px;
-  background-color: #fff;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
 }
 
 .cardRow {
@@ -20,6 +22,7 @@
 .cardRow label {
   font-size: 16px;
   margin-right: 20px;
+  color: var(--color-text-secondary);
 }
 
 .cardRow input.p-inputtext {
@@ -49,10 +52,10 @@
 }
 
 .cardFooter button {
-  background-color: #e29578;
+  background-color: var(--color-interactive);
   border: none;
   border-radius: 5px;
-  color: #edf6f9;
+  color: var(--color-text-on-accent);
   padding: 14px 30px;
   text-align: center;
   text-decoration: none;
@@ -66,6 +69,10 @@
   margin-bottom: 10px;
 }
 
+.errorText {
+  color: var(--color-error);
+}
+
 @media (min-width: 768px) {
   .cardBody {
     font-family: 'Arial', sans-serif;
@@ -74,7 +81,9 @@
     margin: 0 auto;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 5px;
-    background-color: #fff;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
   }
 
   .cardRow {
@@ -112,7 +121,9 @@
     margin: 0 auto;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 5px;
-    background-color: #fff;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
   }
 
   .cardRow {

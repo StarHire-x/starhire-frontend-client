@@ -54,7 +54,7 @@
   cursor: pointer;
   padding: 10px 10px;
   background-color: var(--color-accent);
-  color: #111;
+  color: var(--color-text-primary);
   border: none;
   border-radius: 15px;
   height: 35px;

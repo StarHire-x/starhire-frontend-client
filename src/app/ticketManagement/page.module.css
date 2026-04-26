@@ -1,6 +1,7 @@
 .container {
   padding: 20px;
   font-family: Arial, sans-serif;
+  color: var(--color-text-primary);
 }
 
 .container h1 {
@@ -24,18 +25,20 @@
   margin: 10px 0;
   text-align: center;
   padding: 10px;
-  border: 2px solid #e1e1e1;
+  border: 2px solid var(--color-border);
+  background-color: var(--color-surface);
   border-radius: 5px;
   transition: background-color 0.3s ease;
   cursor: pointer;
 }
 
 .individualCardStyle:hover {
-  background-color: #f5f5f5;
+  background-color: var(--color-surface-muted);
 }
 
 .individualCardStyle p {
   font-weight: bold;
+  color: var(--color-text-primary);
   transition: text-decoration 0.3s ease; /* Smooth transition for the underline effect */
 }
 

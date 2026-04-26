@@ -45,20 +45,20 @@
 
 .mainTitle {
   font-size: 80px;
-  color: black;
+  color: var(--color-text-primary);
   font-family: "Source Sans 3", sans-serif;
 }
 
 .logoA {
   font-size: 80px;
-  color: black;
+  color: var(--color-text-primary);
   font-family: "Kollektif", sans-serif;
   margin-top: 16px;
 }
 
 .description {
   font-size: 24px;
-  color: black;
+  color: var(--color-text-secondary);
   font-family: "Merriweather", sans-serif;
 }
 
@@ -132,7 +132,7 @@
 
   .mainTitle {
     font-size: 48px;
-    color: black;
+    color: var(--color-text-primary);
     font-family: "Source Sans 3", sans-serif;
   }
 

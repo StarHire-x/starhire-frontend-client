@@ -3,20 +3,20 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   overflow: hidden; /* To ensure child elements don't overflow the rounded corners */
   margin: 20px 0;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-border);
 }
 
 .tabview .p-tabview-nav {
-  background-color: #f5f5f5;
-  border-bottom: 1px solid #e0e0e0;
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .tabview .p-tabview-nav li.p-highlight {
-  background-color: #fff;
+  background-color: var(--color-surface);
 }
 
 .tabview .p-tabview-nav li .p-tabview-nav-link {
-  color: #555;
+  color: var(--color-text-muted);
   transition: color 0.2s;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .tabview .p-tabview-panels {
-  background-color: #fff;
+  background-color: var(--color-surface);
   padding: 15px; /* Padding inside each tab panel */
 }
 
@@ -60,7 +60,7 @@
 
 .saveButton {
   border: none !important;
-  color: #006d77 !important;
+  color: var(--color-text-primary) !important;
   transition: all 0.3s !important;
   margin-right: 0;
   background-image: linear-gradient(
@@ -79,8 +79,8 @@
 }
 
 .card {
-  background-color: #edf6f9;
-  border: 1px solid #edf6f9;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-surface-muted);
   padding: 20px;
   transition: transform 0.2s, box-shadow 0.2s;
   border-radius: 8px;
@@ -94,7 +94,7 @@
 }
 
 .cardHeader {
-  border-bottom: 2px solid #e0ecee;
+  border-bottom: 2px solid var(--color-border);
   margin-bottom: 25px;
 }
 
@@ -108,7 +108,7 @@
   background-color: #006d77;
   border: none;
   border-radius: 4px;
-  color: #edf6f9;
+  color: var(--color-text-on-accent);
   padding: 8px 12px;
   font-size: 0.85em;
   cursor: pointer;

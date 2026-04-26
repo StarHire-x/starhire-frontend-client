@@ -76,13 +76,13 @@
   margin-top: 10px;
   margin-bottom: 1rem !important;
   font-size: 1.1em;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .my-card .p-card-content p {
   line-height: 1.5 !important;
   margin-bottom: 2rem !important;
-  color: #555;
+  color: var(--color-text-secondary);
 }
 
 .fieldLabel {
@@ -102,7 +102,7 @@
 
 .spinner {
   border: 5px solid rgba(0, 0, 0, 0.1);
-  border-top: 5px solid #007bff;
+  border-top: 5px solid var(--color-interactive);
   border-radius: 50%;
   width: 50px;
   height: 50px;
