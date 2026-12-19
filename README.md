@@ -118,3 +118,10 @@ Ensure that the deployed frontend can reach the deployed backend through both HT
 ## Related Repository
 
 - [StarHire Backend](https://github.com/StarHire-x/starhire-backend)
+
+
+## Documentation
+
+- [Frontend architecture](./docs/architecture.md)
+- [WebSocket and instant messaging](./docs/websocket.md)
+- [StarHire backend](https://github.com/StarHire-x/starhire-backend)
