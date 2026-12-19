@@ -1,34 +1,120 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# StarHire Frontend Client
 
-## Getting Started
+The StarHire client-facing web application for job seekers, recruiters, and other platform users.
 
-First, run the development server:
+This project is built with Next.js and communicates with the StarHire NestJS backend through HTTP APIs and Socket.IO for real-time features such as chat.
+
+## Tech Stack
+
+- Next.js 13
+- React 18
+- JavaScript
+- PrimeReact and PrimeFlex
+- Socket.IO Client
+- NextAuth
+- FullCalendar
+- Chart.js
+- Typeform Embed
+- Chat UI Kit
+
+## Prerequisites
+
+- Node.js
+- npm
+- A running instance of the [StarHire backend](https://github.com/StarHire-x/starhire-backend)
+
+## Installation
+
+```bash
+git clone https://github.com/StarHire-x/starhire-frontend-client.git
+cd starhire-frontend-client
+npm install
+```
+
+## Running the Application
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The client application runs at:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Other available commands:
 
-## Learn More
+```bash
+# Build the application
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Start the production build
+npm run start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Run linting
+npm run lint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Backend Connection
 
-## Deploy on Vercel
+The client application connects to the StarHire backend for authentication, job listings, applications, profiles, messaging, events, payments, and other platform features.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run the backend locally at:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```text
+http://localhost:8080
+```
+
+Configure the API and WebSocket URLs according to the environment used by the application. Do not commit credentials or private configuration values to the repository.
+
+## WebSocket Communication
+
+Real-time features use Socket.IO. The client establishes a WebSocket connection with the NestJS backend and uses it for real-time communication, including chat-related functionality.
+
+```text
+Frontend Client
+      │
+      ├── HTTP/REST ───────► NestJS Backend API
+      │
+      └── Socket.IO ───────► WebSocket Gateway
+```
+
+The Socket.IO client and server should use compatible versions.
+
+## Main Features
+
+- User authentication
+- Job search and job listings
+- Job applications
+- Job seeker profiles
+- Recruiter and company interactions
+- Job preferences and experience
+- Chat and real-time messaging
+- Events and event registration
+- Forums
+- Document and resume features
+- Reviews and payments
+
+## Project Structure
+
+The application follows the Next.js application structure. User-facing pages and components are located under the project source directories.
+
+Refer to the repository source code for the latest route, component, and feature organization.
+
+## Deployment
+
+Build the application before deployment:
+
+```bash
+npm run build
+npm run start
+```
+
+Ensure that the deployed frontend can reach the deployed backend through both HTTP and Socket.IO connections. Configure the backend CORS settings to allow the deployed client origin.
+
+## Related Repository
+
+- [StarHire Backend](https://github.com/StarHire-x/starhire-backend)
